@@ -1,5 +1,7 @@
 # ditmesh-site
 
+Release download metadata is generated from `release-manifest.json`. Use `python3 tools/release_manifest.py sync`, then regenerate language pages; [release synchronization](RELEASE_SYNC.md) documents the automatic PR workflow and offline checks.
+
 Official website for [DitMesh](https://github.com/agentx-icu/ditmesh), served at
 **https://ditmesh.agentx.icu**.
 
@@ -47,11 +49,7 @@ suffix, that link is disabled instead of silently pointing at an older release. 
 keeps the version heading and every active download link on the same release.
 
 When JavaScript or the GitHub API is unavailable, the static links in `index.html` and
-the `FALLBACK` block at the top of `assets/main.js` are used. **After each DitMesh
-release, update `FALLBACK` (names, sizes, SHA-256) and the hard-coded `1.0.1` links in
-`index.html` (and the JSON-LD `softwareVersion`), then regenerate `en/` and `zh/`.**
-`python3 tools/check_release.py` lists anything still out of date; the `check`
-workflow runs it every Monday.
+the `FALLBACK` block at the top of `assets/main.js` are used. After a published stable release, run `python3 tools/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing weekly `check_release.py` check still detects drift.
 
 ## Screenshots
 
@@ -68,6 +66,37 @@ done
 ```
 
 Phones use 440 px (iOS) and 412 px (Android) widths; the iPad uses 774 px.
+
+## Local rhythm demo and first contact
+
+`#try-rhythm` compares a measured key-press sample with normalized 10 WPM timing.
+The initial CQ fixture is explicitly illustrative. Visitors can hold the on-screen
+key, Space or Enter to replace it with their own timings in tab memory. No audio
+starts automatically; Stop, Escape, focus loss and page hiding stop playback.
+There is no microphone, upload, local persistence or browser Tox connection.
+`#first-contact` is a bilingual two-person CQ/reply guide and explains delivery
+receipts and the need for both applications to stay running and reachable.
+
+Behavior checks use Node's built-in test runner (no application dependencies):
+
+```bash
+node --test tests/rhythm-demo.test.cjs
+python3 tools/check_site.py
+```
+
+Optional browser regression uses a temporary Playwright installation and an
+installed Google Chrome; start the local preview first:
+
+```bash
+npm install --prefix /tmp/ditmesh-browser-check --no-save playwright
+NODE_PATH=/tmp/ditmesh-browser-check/node_modules node tests/browser-rhythm.cjs
+```
+
+Override `DITMESH_SITE_URL` for a different preview URL and
+`DITMESH_BROWSER_OUTPUT` for the screenshot directory. The script verifies both
+languages, keyboard and pointer capture, playback teardown, blocked GitHub API,
+mobile width and no-JavaScript behavior. See
+[verification notes](docs/2026-11-25-rhythm-guide.md).
 
 ## Local preview
 
