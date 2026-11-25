@@ -202,11 +202,15 @@
     const play = kind => {
       recorder.cancel(); source = kind;
       const pending = player.play(kind === 'original' ? sample() : standardize(sample()));
+      const request = player.request;
       stop.disabled = false;
       pending.then(() => {
-        if (!player.playing) return;
+        if (request !== player.request || !player.playing) return;
         message = 'playing'; render();
-      }).catch(() => { player.stop(); message = 'unavailable'; render(); });
+      }).catch(() => {
+        if (request !== player.request) return;
+        player.stop(); message = 'unavailable'; render();
+      });
     };
     original.addEventListener('click', () => play('original'));
     standard.addEventListener('click', () => play('standard'));

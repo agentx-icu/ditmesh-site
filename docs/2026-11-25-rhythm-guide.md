@@ -9,7 +9,7 @@ The English and Chinese pages include a real first-contact guide: exchange Tox I
 Actual verification:
 
 - Baseline and final `python3 tools/check_site.py`: passed.
-- `node --test tests/rhythm-demo.test.cjs`: 5 passed; before implementation the test could not load the missing production module. Covers same-mark normalization, actual hold/gap preservation, bounded malformed input, cancellation during audio unlock and scheduling/teardown.
+- `node --test tests/rhythm-demo.test.cjs`: 6 passed; before implementation the test could not load the missing production module. Covers same-mark normalization, actual hold/gap preservation, bounded malformed input, cancellation during audio unlock and scheduling/teardown. Independent review reproduced an obsolete rejected audio unlock stopping a newer sample; both mounted-controller and browser fault-injection regressions now guard request ownership on success and failure.
 - `NODE_PATH=/tmp/ditmesh-browser-check/node_modules node tests/browser-rhythm.cjs`: passed in installed headless Chrome for English and Chinese at 390×844 with reduced motion, plus desktop 1280×900. Explicit Web Audio play/stop and completion states, Space key capture, pointer capture, reset, blocked GitHub API, no horizontal overflow and three guide steps passed with no page errors. No-JavaScript at 320×568 kept audio controls disabled and the full guide readable.
 - Generated English/Chinese pages regenerated using the existing build script. Screenshots were inspected from `/tmp/ditmesh-browser-check/screenshots/`; no generated binaries/screenshots are committed.
 

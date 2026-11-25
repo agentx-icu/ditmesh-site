@@ -51,6 +51,34 @@ const path = require('node:path');
       console.log(`${lang}: audio start/stop, keyboard and pointer timing, reset, offline API, mobile layout, first-contact guide passed`);
       await context.close();
     }
+    // Deterministic browser fault injection: an obsolete unlock failure must
+    // not stop the newer sample that successfully acquired the audio context.
+    const raceContext = await browser.newContext();
+    const racePage = await raceContext.newPage();
+    await racePage.addInitScript(() => {
+      window.AudioContext = class {
+        constructor() { this.state = 'suspended'; this.currentTime = 0; this.destination = {}; this.resumes = 0; window.raceAudio = this; }
+        resume() {
+          if (++this.resumes === 1) return new Promise((resolve, reject) => { this.rejectOld = reject; });
+          this.state = 'running'; return Promise.resolve();
+        }
+        createOscillator() { return { frequency: { value: 0 }, connect() {}, disconnect() {}, start() {}, stop() {} }; }
+        createGain() { return { gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} }, connect() {}, disconnect() {} }; }
+        close() { return Promise.resolve(); }
+      };
+    });
+    await racePage.route('https://api.github.com/**', route => route.abort());
+    await racePage.goto(`${url}/en/`, { waitUntil: 'networkidle' });
+    await racePage.locator('#rhythm-original').click();
+    await racePage.locator('#rhythm-standard').click();
+    await racePage.waitForFunction(() => document.querySelector('#rhythm-standard').getAttribute('aria-pressed') === 'true');
+    await racePage.evaluate(() => window.raceAudio.rejectOld(new Error('obsolete unlock failure')));
+    await racePage.waitForTimeout(25);
+    assert.equal(await racePage.locator('#rhythm-standard').getAttribute('aria-pressed'), 'true');
+    assert.match(await racePage.locator('#rhythm-status').textContent(), /Playing/);
+    console.log('Audio ownership: obsolete rejected unlock preserves the newer playing sample');
+    await raceContext.close();
+
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
     const page = await context.newPage();
     await page.goto(`${url}/zh/`);

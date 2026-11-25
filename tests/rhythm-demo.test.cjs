@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { example, standardize, Recorder, Player } = require('../assets/rhythm-demo.js');
+const { example, standardize, Recorder, Player, mount } = require('../assets/rhythm-demo.js');
 
 test('normalization keeps every mark and letter boundary but uses standard timing', () => {
   const standard = standardize(example);
@@ -67,4 +67,43 @@ test('player schedules measured timings, ends cleanly, and stops a previous samp
   assert.equal(player.playing, true);
   oscillators[1].onended();
   assert.equal(player.playing, false);
+});
+
+
+test('mounted playback ignores an obsolete unlock rejection after a newer sample starts', async () => {
+  class Element extends EventTarget {
+    constructor() { super(); this.attributes = {}; this.disabled = false; this.textContent = ''; }
+    setAttribute(name, value) { this.attributes[name] = value; }
+    getAttribute(name) { return this.attributes[name]; }
+  }
+  let audio;
+  class Audio {
+    constructor() { this.state = 'suspended'; this.currentTime = 0; this.destination = {}; this.resumes = 0; audio = this; }
+    resume() {
+      if (++this.resumes === 1) return new Promise((resolve, reject) => { this.rejectOld = reject; });
+      this.state = 'running'; return Promise.resolve();
+    }
+    createOscillator() { return { frequency: { value: 0 }, connect() {}, disconnect() {}, start() {}, stop() {} }; }
+    createGain() { return { gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} }, connect() {}, disconnect() {} }; }
+  }
+  const ids = Object.fromEntries(['rhythm-demo', 'rhythm-key', 'rhythm-original', 'rhythm-standard', 'rhythm-stop', 'rhythm-reset', 'rhythm-status', 'rhythm-pattern'].map(id => [id, new Element()]));
+  ids['rhythm-demo'].querySelectorAll = () => ['key', 'original', 'standard', 'stop', 'reset'].map(id => ids['rhythm-' + id]);
+  const win = new EventTarget();
+  win.AudioContext = Audio;
+  win.MutationObserver = class { observe() {} };
+  const doc = new EventTarget();
+  doc.defaultView = win;
+  doc.documentElement = new Element();
+  doc.getElementById = id => ids[id];
+  mount(doc);
+  ids['rhythm-original'].dispatchEvent(new Event('click'));
+  ids['rhythm-standard'].dispatchEvent(new Event('click'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ids['rhythm-standard'].getAttribute('aria-pressed'), 'true');
+  audio.rejectOld(Error('obsolete unlock failure'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ids['rhythm-standard'].getAttribute('aria-pressed'), 'true');
+  assert.match(ids['rhythm-status'].textContent, /Playing/);
+  ids['rhythm-stop'].dispatchEvent(new Event('click'));
+  assert.equal(ids['rhythm-standard'].getAttribute('aria-pressed'), 'false');
 });
