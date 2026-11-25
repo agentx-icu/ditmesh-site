@@ -40,7 +40,7 @@ def main():
     js = (ROOT / 'assets' / 'main.js').read_text(encoding='utf-8')
     rel = latest_release()
     tag = rel['tag_name']
-    assets = {a['name']: a for a in rel['assets']}
+    assets = {a['name']: a for a in rel['assets'] if a['name'] != 'release-manifest.json'}
     errors = []
 
     for v in set(re.findall(r'<(?:span|b)[^>]* data-version>([^<]+)<', src)):

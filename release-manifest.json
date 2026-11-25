@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "repository": "agentx-icu/ditmesh",
+  "tag": "v1.1.0",
+  "version": "1.1.0",
+  "release_url": "https://github.com/agentx-icu/ditmesh/releases/tag/v1.1.0",
+  "published_at": "2026-10-18T07:05:21Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/SHA256SUMS",
+      "size": 1153,
+      "sha256": "3b8538217623bee8de68a8d8a7f015b894ae0e2b713c14646d920c0446ad8f32",
+      "platform": null,
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-android.aab",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-android.aab",
+      "size": 75282338,
+      "sha256": "eff9e3ada16b1d5acbc09aa1a0b944161114dc58d088cda5f32547355e3d194a",
+      "platform": "android",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-android.apk",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-android.apk",
+      "size": 111742132,
+      "sha256": "a06ad805035f6a042b1ba6a67402efa9230043d1ef072805458b8d9545f86459",
+      "platform": "android",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-ios-unsigned.ipa",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-ios-unsigned.ipa",
+      "size": 13443748,
+      "sha256": "5708ee4bb0e0be0c97040f2e6807d3a7884b49e45cd7eb0426cba5940424976c",
+      "platform": "ios",
+      "signature_status": "unsigned"
+    },
+    {
+      "name": "ditmesh-1.1.0-linux-x86_64.deb",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-linux-x86_64.deb",
+      "size": 17889750,
+      "sha256": "813dbe8edcac4d1f23b5525afe684f3f3c463c9e7291b93e9900e87cf2733199",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-linux-x86_64.rpm",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-linux-x86_64.rpm",
+      "size": 12575145,
+      "sha256": "f57ab210b22a9a9c999c1486688f2c62153f2ecd6ce3ab4f36551d36c3af2dd8",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-linux-x86_64.tar.gz",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-linux-x86_64.tar.gz",
+      "size": 25145079,
+      "sha256": "e093f8a8ec5b3bffc48e9224f32968d4f458d12a4f97c50bda3dbfbc9ca6ee58",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-macos-arm64.pkg",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-macos-arm64.pkg",
+      "size": 15072516,
+      "sha256": "64bafeefe8eb3c991ebad0010f4541a18de08abbd308a7a4a2891aa209c84a6d",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-macos-arm64.zip",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-macos-arm64.zip",
+      "size": 15146885,
+      "sha256": "e449025e972654d22c60aee775012bc68ef414806df132e1cf92af7e9a16c948",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-macos-x86_64.pkg",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-macos-x86_64.pkg",
+      "size": 16285958,
+      "sha256": "f9bec768d1adb5a11065adda8329bee88b120f648eb20b4e61318b45dfa57970",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-macos-x86_64.zip",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-macos-x86_64.zip",
+      "size": 16364721,
+      "sha256": "c3f467d9cac05d52418ee890439a3800dfba4777956b55043ea965cbc2bdc6af",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-windows-x64.msi",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-windows-x64.msi",
+      "size": 18874368,
+      "sha256": "15ff6a499fded8974ff3766fda863808a05d9265fd7742975ac5a6df798a9bdb",
+      "platform": "windows",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "ditmesh-1.1.0-windows-x64.zip",
+      "url": "https://github.com/agentx-icu/ditmesh/releases/download/v1.1.0/ditmesh-1.1.0-windows-x64.zip",
+      "size": 17988515,
+      "sha256": "e3f378873d991367d2730c004a7282a1e477779466ea5f64d63d72cc0c23737e",
+      "platform": "windows",
+      "signature_status": "not_verified"
+    }
+  ]
+}
