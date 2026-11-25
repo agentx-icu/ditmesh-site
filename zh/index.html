@@ -98,7 +98,7 @@
           <span class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="hero-dl-label"><span class="en">Download DitMesh</span><span class="zh">下载 DitMesh</span></span></span>
           <small class="hero-dl-sub">v1.1.0</small>
         </a>
-        <a class="btn ghost" href="#features"><span class="en">Take the tour ↓</span><span class="zh">功能导览 ↓</span></a>
+        <a class="btn ghost" href="#try-rhythm"><span class="en">Hear the rhythm ↓</span><span class="zh">先听听节奏 ↓</span></a>
       </div>
       <p class="hero-alt">
         <a href="#download"><span class="en">All platforms &amp; packages</span><span class="zh">全部平台与安装包</span></a> ·
@@ -129,6 +129,39 @@
       <div class="stat"><div class="n mono">·−</div><div class="l"><span class="en">Morse in, Morse out: no text mode</span><span class="zh">只用电码收发，没有文字模式</span></div></div>
       <div class="stat"><div class="n">5</div><div class="l"><span class="en">platforms, phone to desktop</span><span class="zh">平台，从手机到桌面</span></div></div>
       <div class="stat"><div class="n">10</div><div class="l"><span class="en">interface languages</span><span class="zh">种界面语言</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== local rhythm comparison -->
+<section id="try-rhythm" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Try a rhythm</span><span class="zh">先听一段节奏</span></p>
+      <h2><span class="en">Hear your own hand.</span><span class="zh">听见自己的拍发手法。</span></h2>
+      <p><span class="en">Compare the timing of each press with an evenly timed version of the same marks. In DitMesh, compatible friends can hear the timing you actually keyed.</span><span class="zh">比较每次按下的时序与同一组点划的标准节奏。使用兼容的 DitMesh 客户端，好友能听到你真正拍出的手法。</span></p>
+    </div>
+    <div id="rhythm-demo" class="rhythm-demo">
+      <p class="tag"><span class="en">Local browser demo · no live connection</span><span class="zh">浏览器本地演示 · 没有建立实时连接</span></p>
+      <p id="rhythm-pattern" class="rhythm-pattern mono" aria-hidden="true">− · − ·   − − · −</p>
+      <div class="rhythm-actions">
+        <button id="rhythm-original" class="btn primary" type="button" aria-pressed="false" disabled><span class="en">Play original timing</span><span class="zh">播放原始时序</span></button>
+        <button id="rhythm-standard" class="btn" type="button" aria-pressed="false" disabled><span class="en">Play standard timing</span><span class="zh">播放标准时序</span></button>
+        <button id="rhythm-stop" class="btn" type="button" disabled><span class="en">Stop</span><span class="zh">停止</span></button>
+      </div>
+      <p id="rhythm-status" class="rhythm-status" role="status" aria-live="polite"><span class="en">Illustrative CQ sample. Enable JavaScript to play or record a rhythm.</span><span class="zh">当前为 CQ 节奏示例。启用 JavaScript 后可播放或记录时序。</span></p>
+      <div class="rhythm-record">
+        <div>
+          <h3><span class="en">Try a few taps</span><span class="zh">亲手拍几下</span></h3>
+          <p id="rhythm-help"><span class="en">Hold the key below, or focus it and hold Space or Enter. Short holds become dits; longer holds become dahs. Leave a pause between letters. Then compare both players.</span><span class="zh">按住下方电键，或聚焦后按住空格、Enter。短按记作点，长按记作划；字母之间留出停顿，再比较两种播放方式。</span></p>
+          <p class="rhythm-fine"><span class="en">The comparison uses a 10 WPM reference: holds under 240 ms count as dits. This is a timing illustration, not a skill assessment. Up to 16 marks / 30 seconds; no microphone, upload or saved data.</span><span class="zh">对比以 10 WPM 为参考：短于 240 毫秒的按下记为点。这是时序演示，不是水平测评。最多 16 个点划、30 秒；不使用麦克风，不上传或保存数据。</span></p>
+        </div>
+        <div class="rhythm-key-actions">
+          <button id="rhythm-key" class="rhythm-key" type="button" aria-pressed="false" aria-describedby="rhythm-help" disabled><span class="en">Hold to key</span><span class="zh">按住拍发</span></button>
+          <button id="rhythm-reset" class="btn" type="button" disabled><span class="en">Clear my sample</span><span class="zh">清除我的样本</span></button>
+        </div>
+      </div>
+      <p class="rhythm-fine"><span class="en">The starting CQ is an illustrative timing fixture, not a recording attributed to a person. Your taps replace it for this tab only. To exchange real messages, <a href="#download">install DitMesh</a> and <a href="#first-contact">invite a friend</a>.</span><span class="zh">初始 CQ 是用于对比的时序示例，并非声称来自某人的录音。你的拍发只在当前标签页中替换它。实际交换消息请<a href="#download">安装 DitMesh</a>，再<a href="#first-contact">邀请好友</a>。</span></p>
     </div>
   </div>
 </section>
@@ -183,7 +216,7 @@
           <li><span class="en"><b>Straight key &amp; iambic paddles</b>: by touch, keyboard or configurable device key bindings.</span><span class="zh"><b>直键与双桨</b>：支持触摸、键盘及可自定义的设备按键映射。</span></li>
           <li><span class="en"><b>Preview before sending</b>: Morse preview, pre-listen, correction and a byte counter.</span><span class="zh"><b>发送前预览</b>：电码预览、试听、纠错，以及剩余字节提示。</span></li>
           <li><span class="en"><b>Real timing kept</b>: drafts, history, offline sends and selected backup components preserve mark and gap timing.</span><span class="zh"><b>保留真实时序</b>：草稿、历史、离线发送和所选备份内容都会保留点划与间隔时序。</span></li>
-          <li><span class="en"><b>A guided first contact</b>: a dismissible guide opens note-to-self for real keying and listening.</span><span class="zh"><b>新手引导</b>：可关闭的引导会打开“发给自己”，让你先实际拍发和收听。</span></li>
+          <li><span class="en"><b>A guided first contact</b>: practise in note-to-self, then choose a friend for a real CQ and reply.</span><span class="zh"><b>新手引导</b>：先在“发给自己”中实际拍发和收听，再选择好友完成真正的 CQ 与回复。</span></li>
         </ul>
       </div>
       <div class="frame">
@@ -522,6 +555,23 @@
   </div>
 </section>
 
+<!-- ====================================================== first two-person exchange -->
+<section id="first-contact" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Your first two-person exchange</span><span class="zh">和好友完成第一次通联</span></p>
+      <h2><span class="en">One friend. A CQ. A reply.</span><span class="zh">一位好友，一声 CQ，一次回复。</span></h2>
+      <p><span class="en">Arrange a time with someone you already know. Both people need an installed Tox client, a running app and a reachable network. Use DitMesh on both ends to exchange original keying rhythm.</span><span class="zh">先与认识的好友约好时间。双方都需安装 Tox 客户端、保持应用运行且网络可达；双方都使用 DitMesh 才能交换原始拍发节奏。</span></p>
+    </div>
+    <ol class="contact-steps">
+      <li><h3><span class="en">Find each other</span><span class="zh">互相找到</span></h3><p><span class="en">After creating and backing up your local identity, open Contacts. Share your Tox ID or QR code with your friend, add their ID and have them accept the request. Wait for their online indicator.</span><span class="zh">创建并备份本地身份后，打开联系人。向好友分享 Tox ID 或二维码，添加对方并请其接受申请，等待好友显示在线。</span></p></li>
+      <li><h3><span class="en">Send CQ</span><span class="zh">拍发 CQ</span></h3><p><span class="en">Try the real key and player in note-to-self first; those messages stay on your device. Choose your friend, key CQ, preview, listen and press Send. DitMesh keeps the chat draft read-only.</span><span class="zh">先在“发给自己”中试用真实电键和播放器，这里的消息仅保存在本机。然后选择好友，拍发 CQ，预览、试听后点发送。聊天草稿始终只读。</span></p><p class="mono">CQ &nbsp; − · − · &nbsp; − − · −</p></li>
+      <li><h3><span class="en">Listen and reply</span><span class="zh">收听并回复</span></h3><p><span class="en">Your friend plays the message and keys a short reply such as R. Play that reply. In the message player's controls, compare Original rhythm with your own speed; an unavailable original is shown explicitly.</span><span class="zh">请好友播放消息，再拍发 R 等简短回复。播放收到的回复，在消息播放器控制中比较原始节奏与自己的速度；缺少原始时序时会明确提示不可用。</span></p><p class="mono">R &nbsp; · − ·</p></li>
+    </ol>
+    <div class="callout"><b><span class="en">Read the receipt literally.</span><span class="zh">准确理解回执。</span></b> <span class="en">Queued is saved on the sender's device. Sent is accepted by the transport. Delivered requires a peer receipt; it does not mean listened. In a group it confirms at least one member. If either app is suspended or offline, keep the pending message and retry after reconnecting; do not treat a local preview as delivery.</span><span class="zh">已排队表示保存在发送方本机，已发送表示传输层接受，已送达需要对端回执，不代表已收听；群回执只确认至少一名成员收到。一方应用挂起或离线时，保留待发送消息，恢复连接后再检查或重试；本地试听不等于送达。</span></div>
+  </div>
+</section>
+
 <!-- ====================================================== build -->
 <section id="build" class="sec">
   <div class="wrap">
@@ -617,5 +667,6 @@
 
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="../assets/main.js" defer></script>
+<script src="../assets/rhythm-demo.js" defer></script>
 </body>
 </html>

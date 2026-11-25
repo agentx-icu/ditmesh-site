@@ -151,6 +151,27 @@ html[data-lang="en"] .zh,html[data-lang="zh"] .en{display:none !important}
 .tape-in .gap{display:inline-block;width:12px}
 .tape-in .wgap{display:inline-block;width:30px}
 
+/* A local, explicitly started timing comparison. No animated playback. */
+.rhythm-demo{max-width:920px;margin:auto;padding:28px;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
+.rhythm-pattern{font-size:25px;white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0;color:var(--teal)}
+.rhythm-actions{display:flex;flex-wrap:wrap;gap:12px}
+.rhythm-actions button[aria-pressed="true"]{outline:3px solid var(--brass);outline-offset:3px}
+.rhythm-demo button:disabled{opacity:.55;cursor:default}
+.rhythm-status{min-height:3.4em;margin:16px 0;color:var(--text-dim)}
+.rhythm-record{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;border-top:1px solid var(--line);padding-top:24px;margin:16px 0 24px}
+.rhythm-record h3{font-size:20px;margin-bottom:8px}
+.rhythm-fine{font-size:14px;color:var(--text-dim);margin-top:12px}
+.rhythm-key-actions{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.rhythm-key{font:inherit;font-weight:650;color:var(--teal);background:var(--teal-soft);border:2px solid var(--teal);border-radius:14px;min-height:110px;padding:18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.rhythm-key[aria-pressed="true"]{background:var(--teal);color:var(--surface)}
+.contact-steps{list-style:none;counter-reset:contact;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0}
+.contact-steps li{counter-increment:contact;padding:24px;border-top:2px solid var(--teal);background:var(--surface);border-radius:0 0 12px 12px}
+.contact-steps li::before{content:"0" counter(contact);font-family:var(--mono);color:var(--teal)}
+.contact-steps h3{font-size:20px;margin:8px 0}
+.contact-steps p{font-size:16px}
+.contact-steps .mono{margin-top:16px}
+@media(max-width:700px){.rhythm-demo{padding:20px}.rhythm-record,.contact-steps{grid-template-columns:1fr}.rhythm-key{min-height:88px}.rhythm-actions .btn{flex:1 1 180px}}
+
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
 .stats-in{display:grid;grid-template-columns:repeat(5,1fr)}
 .stat{padding:26px 22px;border-left:1px solid var(--line)}

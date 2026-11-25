@@ -69,6 +69,37 @@ done
 
 Phones use 440 px (iOS) and 412 px (Android) widths; the iPad uses 774 px.
 
+## Local rhythm demo and first contact
+
+`#try-rhythm` compares a measured key-press sample with normalized 10 WPM timing.
+The initial CQ fixture is explicitly illustrative. Visitors can hold the on-screen
+key, Space or Enter to replace it with their own timings in tab memory. No audio
+starts automatically; Stop, Escape, focus loss and page hiding stop playback.
+There is no microphone, upload, local persistence or browser Tox connection.
+`#first-contact` is a bilingual two-person CQ/reply guide and explains delivery
+receipts and the need for both applications to stay running and reachable.
+
+Behavior checks use Node's built-in test runner (no application dependencies):
+
+```bash
+node --test tests/rhythm-demo.test.cjs
+python3 tools/check_site.py
+```
+
+Optional browser regression uses a temporary Playwright installation and an
+installed Google Chrome; start the local preview first:
+
+```bash
+npm install --prefix /tmp/ditmesh-browser-check --no-save playwright
+NODE_PATH=/tmp/ditmesh-browser-check/node_modules node tests/browser-rhythm.cjs
+```
+
+Override `DITMESH_SITE_URL` for a different preview URL and
+`DITMESH_BROWSER_OUTPUT` for the screenshot directory. The script verifies both
+languages, keyboard and pointer capture, playback teardown, blocked GitHub API,
+mobile width and no-JavaScript behavior. See
+[verification notes](docs/2026-11-25-rhythm-guide.md).
+
 ## Local preview
 
 ```bash
