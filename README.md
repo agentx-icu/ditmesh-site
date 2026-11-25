@@ -49,11 +49,7 @@ suffix, that link is disabled instead of silently pointing at an older release. 
 keeps the version heading and every active download link on the same release.
 
 When JavaScript or the GitHub API is unavailable, the static links in `index.html` and
-the `FALLBACK` block at the top of `assets/main.js` are used. **After each DitMesh
-release, update `FALLBACK` (names, sizes, SHA-256) and the hard-coded `1.0.1` links in
-`index.html` (and the JSON-LD `softwareVersion`), then regenerate `en/` and `zh/`.**
-`python3 tools/check_release.py` lists anything still out of date; the `check`
-workflow runs it every day.
+the `FALLBACK` block at the top of `assets/main.js` are used. After a published stable release, run `python3 tools/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing daily `check_release.py` check still detects drift.
 
 ## Screenshots
 
