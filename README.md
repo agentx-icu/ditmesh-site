@@ -30,7 +30,7 @@ laid out like [toxee-site](https://github.com/agentx-icu/toxee-site):
 | `CNAME`, `.nojekyll` | GitHub Pages custom domain and raw static serving. |
 | `sitemap.xml`, `robots.txt` | Search-engine sitemap (`/`, `/en/`, `/zh/` with hreflang alternates) and the robots file pointing at it. Update both if pages are added. |
 | `.github/workflows/pages.yml` | Deploys the repository root with GitHub Pages. |
-| `.github/workflows/check.yml` | On pushes, pull requests and daily: fails if `en/` / `zh/` were not regenerated, if `tools/check_site.py` finds a broken link or translation, or if `tools/check_release.py` finds stale release info. |
+| `.github/workflows/check.yml` | On pushes, pull requests and weekly: fails if `en/` / `zh/` were not regenerated, if `tools/check_site.py` finds a broken link or translation, or if `tools/check_release.py` finds stale release info. |
 
 ## Release links
 
@@ -51,7 +51,7 @@ the `FALLBACK` block at the top of `assets/main.js` are used. **After each DitMe
 release, update `FALLBACK` (names, sizes, SHA-256) and the hard-coded `1.0.1` links in
 `index.html` (and the JSON-LD `softwareVersion`), then regenerate `en/` and `zh/`.**
 `python3 tools/check_release.py` lists anything still out of date; the `check`
-workflow runs it every day.
+workflow runs it every Monday.
 
 ## Screenshots
 
@@ -81,7 +81,7 @@ python3 -m http.server 8000
 1. In repository Settings → Pages, set **Source** to **GitHub Actions**.
 2. Add the custom domain `ditmesh.agentx.icu` and enable HTTPS after DNS is ready.
 3. Point DNS with a CNAME: `ditmesh.agentx.icu CNAME agentx-icu.github.io.`
-4. Push to `main` or run the **pages** workflow manually.
+4. Push to `master` or run the **pages** workflow manually.
 
 ## Content updates
 
