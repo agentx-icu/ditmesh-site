@@ -32,7 +32,7 @@ laid out like [toxee-site](https://github.com/agentx-icu/toxee-site):
 | `CNAME`, `.nojekyll` | GitHub Pages custom domain and raw static serving. |
 | `sitemap.xml`, `robots.txt` | Search-engine sitemap (`/`, `/en/`, `/zh/` with hreflang alternates) and the robots file pointing at it. Update both if pages are added. |
 | `.github/workflows/pages.yml` | Deploys the repository root with GitHub Pages. |
-| `.github/workflows/check.yml` | On pushes, pull requests and daily: fails if `en/` / `zh/` were not regenerated, if `tools/check_site.py` finds a broken link or translation, or if `tools/check_release.py` finds stale release info. |
+| `.github/workflows/check.yml` | On pushes, pull requests and weekly: fails if `en/` / `zh/` were not regenerated, if `tools/check_site.py` finds a broken link or translation, or if `tools/check_release.py` finds stale release info. |
 
 ## Release links
 
@@ -49,7 +49,7 @@ suffix, that link is disabled instead of silently pointing at an older release. 
 keeps the version heading and every active download link on the same release.
 
 When JavaScript or the GitHub API is unavailable, the static links in `index.html` and
-the `FALLBACK` block at the top of `assets/main.js` are used. After a published stable release, run `python3 tools/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing daily `check_release.py` check still detects drift.
+the `FALLBACK` block at the top of `assets/main.js` are used. After a published stable release, run `python3 tools/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing weekly `check_release.py` check still detects drift.
 
 ## Screenshots
 
@@ -110,7 +110,7 @@ python3 -m http.server 8000
 1. In repository Settings → Pages, set **Source** to **GitHub Actions**.
 2. Add the custom domain `ditmesh.agentx.icu` and enable HTTPS after DNS is ready.
 3. Point DNS with a CNAME: `ditmesh.agentx.icu CNAME agentx-icu.github.io.`
-4. Push to `main` or run the **pages** workflow manually.
+4. Push to `master` or run the **pages** workflow manually.
 
 ## Content updates
 
