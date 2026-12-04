@@ -53,6 +53,11 @@ the `FALLBACK` block at the top of `assets/main.js` are used. After a published 
 
 ## Screenshots
 
+The site uses the December 4, 2026 development captures at [DitMesh revision
+`5cd7a3f`](https://github.com/agentx-icu/ditmesh/commit/5cd7a3fb9e29d05024b493acef0a8b7e3afecbd9).
+The screenshot note on the page identifies them as development builds. Download
+links and checksums track the published stable release independently.
+
 To refresh the images after the app's captures change, convert them from a DitMesh
 checkout (needs ImageMagick and `cwebp`):
 
@@ -66,6 +71,10 @@ done
 ```
 
 Phones use 440 px (iOS) and 412 px (Android) widths; the iPad uses 774 px.
+Cover any complete identity or request IDs, QR codes and bootstrap node values
+while preserving the layout. Match the image dimensions in `index.html` to the
+exported files. Each 1200 × 630 social preview pairs the localized desktop and
+iPhone conversation captures on a teal background.
 
 ## Local rhythm demo and first contact
 
